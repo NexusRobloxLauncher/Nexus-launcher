@@ -1,0 +1,51 @@
+{
+  "name": "nexus-roblox-launcher",
+  "version": "1.0.0",
+  "description": "Modern, modüler ve geliştirilebilir Pitch Black Roblox Launcher",
+  "author": "Nexus",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "tsc -p tsconfig.renderer.json",
+    "copy:assets": "node scripts/copy-assets.mjs",
+    "build": "npm run build:main && npm run build:renderer && npm run copy:assets",
+    "start": "npm run build && electron .",
+    "launch": "electron .",
+    "dist:portable": "npm run build && electron-builder --win portable",
+    "dist:setup": "npm run build && electron-builder --win nsis"
+  },
+
+  "build": {
+    "appId": "com.nexus.robloxlauncher",
+    "productName": "Nexus Launcher",
+    "directories": {
+      "output": "release"
+
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "Nexus-Launcher-Beta.exe"
+    }
+  },
+  "keywords": [
+    "roblox",
+    "launcher",
+    "electron",
+    "typescript"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.8.2"
+  }
+}

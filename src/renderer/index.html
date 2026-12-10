@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' file: https: data: blob:; media-src 'self' file: data: blob:; connect-src 'self' https:; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <title>Nexus Roblox Launcher</title>
+    <link rel="stylesheet" href="./styles/theme.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+    <link rel="stylesheet" href="./styles/modules.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header id="titlebar-root" class="titlebar"></header>
+
+      <div class="workspace">
+        <aside id="sidebar-root" class="sidebar">
+          <div class="sidebar-top">
+            <div class="sidebar-section-label">Modüller</div>
+            <nav class="sidebar-nav">
+              <button class="nav-item active" id="nav-play">
+                <div class="nav-icon">▶</div>
+                <div class="nav-meta">
+                  <span class="nav-title">Ana Sayfa</span>
+                  <span class="nav-subtitle">Roblox'u Başlat</span>
+                </div>
+              </button>
+
+              <button class="nav-item" id="nav-multilaunch">
+                <div class="nav-icon">❖</div>
+                <div class="nav-meta">
+                  <span class="nav-title">Multi-Launch</span>
+                  <span class="nav-subtitle">Çoklu Hesap Aç</span>
+                </div>
+              </button>
+
+              <button class="nav-item" id="nav-fastflag">
+                <div class="nav-icon">⚙</div>
+                <div class="nav-meta">
+                  <span class="nav-title">FastFlag (FBE)</span>
+                  <span class="nav-subtitle">Motor Ayarları</span>
+                </div>
+              </button>
+            </nav>
+          </div>
+
+          <div class="sidebar-footer">
+            <div class="footer-pill">
+              <div class="footer-dot"></div>
+              <span>Sistem Aktif</span>
+            </div>
+            <div class="footer-desc">Mutex kilidi taraması hazır.</div>
+          </div>
+        </aside>
+        <main id="stage-root" class="main-stage"></main>
+      </div>
+    </div>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>
